@@ -333,6 +333,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const on=document.query
  if(!p.age||p.age<14||p.age>100||!p.h||p.h<120||p.h>220||!p.w||p.w<35||p.w>250||!p.g||p.g<35||p.g>250){toast('Yaş, boy ve kiloları kontrol et');return}
  const first=!S.p;S.p=p;save();renderF();toast('Hedefin: '+f0(plan(TODAY).target)+' kcal');if(first)go('vT')});
 
+['pName','pSex','pAge','pH','pW','pG'].forEach(id=>$(id).addEventListener('change',()=>{if(S.p)$('pf').requestSubmit()}));
 /* sekmeler */
 function go(v){['vT','vP','vF'].forEach(x=>$(x).classList.toggle('hide',x!==v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  window.scrollTo(0,0);renderBk();if(v==='vT')renderT();if(v==='vP')renderP();if(v==='vF')renderF()}
@@ -347,7 +348,7 @@ $('glasses').addEventListener('click',e=>{const b=e.target.closest('[data-g]');i
 $('steps').addEventListener('change',()=>{day(cur).a=Math.max(0,num($('steps').value)||0);save();renderT()});
 $('ex').addEventListener('change',()=>{day(cur).x=Math.max(0,num($('ex').value)||0);save();renderT()});
 document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{const d=day(cur);d.a=(d.a||0)+ +b.dataset.st;save();renderT()}));
-$('wSave').addEventListener('click',()=>{const w=num($('wIn').value),d=day(cur);if(w!=null&&(w<35||w>250)){toast('Kiloyu kontrol et');return}
+$('wIn').addEventListener('change',()=>$('wSave').click());$('wSave').addEventListener('click',()=>{const w=num($('wIn').value),d=day(cur);if(w!=null&&(w<35||w>250)){toast('Kiloyu kontrol et');return}
  if(w==null)delete d.w;else d.w=w;save();renderT();if(w!=null){const lw=weights().filter(x=>x.k<cur).at(-1);toast(lw?(w<lw.w?'−'+f1(lw.w-w)+' kg, harika!':w>lw.w?'+'+f1(w-lw.w)+' kg, dert etme; ortalamaya bak':'Aynı kilo, devam!'):'Kaydedildi')}});
 
 /* yemek paneli */
